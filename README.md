@@ -1,42 +1,87 @@
-# RAG PDF Query Tool
+# 📄 RAG Conversational Agent
 
-A **Retrieval-Augmented Generation (RAG)** system for analyzing PDF documents locally, without requiring any API keys or internet calls.
+[![GitHub License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Python 3.8+](https://img.shields.io/badge/Python-3.8%2B-green.svg)](https://www.python.org/)
+[![Open Source](https://img.shields.io/badge/Open%20Source-%E2%9D%A4-red.svg)](https://github.com/rushi-12320/RAG-Conversational-Agent)
 
-## Features
+A powerful **Retrieval-Augmented Generation (RAG)** system for analyzing PDF documents with optional AI-powered conversational responses.
 
-✅ **No API Keys Required** - Works 100% offline using TF-IDF + hybrid search  
-✅ **Fast PDF Search** - Instantly retrieve relevant sections from documents  
-✅ **Page Citations** - Each result shows the exact page number for reference  
-✅ **Smart Relevance Filtering** - Ignores irrelevant low-scoring results  
-✅ **Easy to Use** - Simple command-line interface  
-✅ **Optional AI Mode** - Add Claude, OpenAI, or Gemini for natural language answers
+> 🚀 **[Try the Live Demo](https://huggingface.co/spaces/rushi-12320/rag-conversational-agent)** | No setup required!
+
+## ✨ Features
+
+✅ **Two Query Modes**
+   - 🔍 **Offline Search** - No API keys, works instantly with TF-IDF + hybrid search
+   - 🤖 **AI Mode** - Natural language answers with Claude, OpenAI, or Gemini
+
+✅ **Production-Ready**
+   - 📍 Exact page citations for all results
+   - 🎯 Smart relevance filtering
+   - 💾 Hybrid search (TF-IDF + LSA for accuracy)
+   - ⚡ Fast processing (10 seconds per PDF)
+
+✅ **Easy to Use** - CLI, Python API, and Web Demo available
+✅ **Open Source** - MIT licensed, contributions welcome!
 
 ---
 
-## Quick Start (No Setup!)
+## 🎯 Quick Start (2 Minutes)
 
-### 1. Install dependencies
+### Option 1: Try the Live Demo (Easiest ⭐)
+
+No installation needed. Visit the live demo to test with sample PDFs:
+
+🔗 **[Open Live Demo](https://huggingface.co/spaces/rushi-12320/rag-conversational-agent)**
+
+### Option 2: Run Locally
+
+#### 1. Install Dependencies
 
 ```bash
+git clone https://github.com/rushi-12320/RAG-Conversational-Agent
+cd RAG-Conversational-Agent
 pip install -r requirements.txt
 ```
 
-Or manually:
+#### 2. Search a PDF (No API Key!)
+
 ```bash
-pip install pdfplumber pypdf scikit-learn numpy
-```
-
-### 2. Search a PDF (takes 10 seconds!)
-
-```powershell
-# Ask any question
+# Search default PDF (report.pdf)
 python pdf_query.py "What are the major business segments?"
 
-# Use your own PDF
-python pdf_query.py "your question" your_file.pdf
+# Search custom PDF
+python pdf_query.py "Your question" your_file.pdf
 ```
 
-That's it! No API keys needed.
+That's it! Results appear in seconds. 🚀
+
+#### 3. (Optional) Enable AI Responses
+
+Get natural language answers by adding an API key:
+
+```bash
+# Set your API key (choose one)
+export ANTHROPIC_API_KEY="sk-ant-..."    # Claude
+export OPENAI_API_KEY="sk-proj-..."      # OpenAI  
+export GOOGLE_API_KEY="AIza..."          # Gemini
+
+# Run interactive chat
+python main.py --pdf report.pdf --model claude
+```
+
+---
+
+## 🎮 Live Demo (Hosted)
+
+Try it instantly without any setup:
+
+👉 **[Streamlit Cloud Demo](https://huggingface.co/spaces/rushi-12320/rag-conversational-agent)**
+
+Features:
+- Upload your own PDFs
+- Search with or without AI
+- Interactive chat interface
+- Mobile-friendly
 
 ---
 
@@ -443,16 +488,63 @@ A: Set API key → `python main.py --pdf file.pdf --model claude`
 
 Happy querying! 🚀
 
-### 3. Run
+---
 
-```bash
-# Default (Claude, top-k=6)
-python main.py --pdf ./doc.pdf
+## 🤝 Contributing
 
-# With debug output (shows retrieved chunks per query)
-python main.py --pdf ./doc.pdf --debug
+We love contributions! Whether it's bug fixes, features, or documentation improvements:
 
-# Use OpenAI
+1. **Fork** the repository
+2. **Create** a branch (`git checkout -b feature/amazing-feature`)
+3. **Commit** your changes (`git commit -m 'Add amazing feature'`)
+4. **Push** to the branch (`git push origin feature/amazing-feature`)
+5. **Open a Pull Request**
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for detailed guidelines.
+
+---
+
+## 📄 License
+
+MIT License - see [LICENSE](LICENSE) file for details.
+
+---
+
+## 🙏 Acknowledgments
+
+- Built with [pdfplumber](https://github.com/jsvine/pdfplumber) for PDF extraction
+- Search powered by [scikit-learn](https://scikit-learn.org/) TF-IDF
+- LLM integrations: [Anthropic](https://www.anthropic.com/), [OpenAI](https://openai.com/), [Google](https://ai.google.dev/)
+- Web demo with [Streamlit](https://streamlit.io/)
+
+---
+
+## 📊 Project Status
+
+- ✅ PDF extraction & search
+- ✅ LLM integration (Claude, OpenAI, Gemini)
+- ✅ CLI interface
+- ✅ Web demo (Streamlit)
+- 🔄 In progress: Enhanced UI, batch processing
+- 📋 Planned: Web scraping, URL support, advanced filtering
+
+---
+
+## 📞 Contact & Support
+
+- **Issues & Bugs**: [GitHub Issues](https://github.com/rushi-12320/RAG-Conversational-Agent/issues)
+- **Discussions**: [GitHub Discussions](https://github.com/rushi-12320/RAG-Conversational-Agent/discussions)
+- **Author**: [Dilip Patel](https://github.com/rushi-12320)
+
+---
+
+<div align="center">
+
+**[⭐ Give us a star if you found this useful!](https://github.com/rushi-12320/RAG-Conversational-Agent)**
+
+Made with ❤️ by the RAG team
+
+</div>
 python main.py --pdf ./doc.pdf --model openai
 
 # Tune chunking
